@@ -1,0 +1,78 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "SNO.#####",
+ "creation": "2026-01-08 11:50:24.902774",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_xo5n",
+  "student_name",
+  "email",
+  "age",
+  "course",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_xo5n",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "student_name",
+   "fieldtype": "Data",
+   "label": "Student name"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "age",
+   "fieldtype": "Int",
+   "label": "Year of born"
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Select",
+   "label": "course",
+   "options": "AIML\nAIDS\nEEE\nECE\nCSE"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is active"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-22 18:09:16.533081",
+ "modified_by": "Administrator",
+ "module": "Library Management",
+ "name": "demo",
+ "naming_rule": "Expression (old style)",
+ "nsm_parent_field": "parent_demo",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

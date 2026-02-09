@@ -144,14 +144,21 @@ app_license = "mit"
 # 		"on_trash": "method"
 # 	}
 # }
+doc_events={
+    "Student":{
+        "before_save":"library_management.library_management.doctype.student.student.calculate_age"
+    }
+}
 
 # Scheduled Tasks
 # ---------------
 
 # scheduler_events = {
-# 	"all": [
-# 		"library_management.tasks.all"
-# 	],
+# 	"daily": [
+#  		"library_management.library_management.utils.membership_scheduler.expire_membership"
+#  	],
+
+# }
 # 	"daily": [
 # 		"library_management.tasks.daily"
 # 	],
@@ -164,8 +171,7 @@ app_license = "mit"
 # 	"monthly": [
 # 		"library_management.tasks.monthly"
 # 	],
-# }
-
+ 
 # Testing
 # -------
 

@@ -1,0 +1,117 @@
+{
+ "actions": [
+  {
+   "action": " List/Library Membership/List\n",
+   "action_type": "Route",
+   "label": "renew"
+  }
+ ],
+ "allow_rename": 1,
+ "creation": "2026-02-05 10:27:45.649647",
+ "default_view": "List",
+ "doctype": "DocType",
+ "documentation": "https://docs.frappeframework.com",
+ "engine": "InnoDB",
+ "field_order": [
+  "name1",
+  "status",
+  "column_break_gpbo",
+  "reference_type",
+  "reference_name",
+  "test_image",
+  "tab_2_tab",
+  "route",
+  "published",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "allow_on_submit": 1,
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "label": "Status"
+  },
+  {
+   "fieldname": "column_break_gpbo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference_type",
+   "fieldtype": "Link",
+   "label": "reference type",
+   "link_filters": "[[\"DocType\",\"quick_entry\",\"=\",1]]",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "reference name",
+   "options": "reference_type"
+  },
+  {
+   "fieldname": "test_image",
+   "fieldtype": "Attach Image",
+   "label": "Test image"
+  },
+  {
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "label": "Name"
+  },
+  {
+   "fieldname": "tab_2_tab",
+   "fieldtype": "Tab Break",
+   "label": "Tab 2"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "route"
+  },
+  {
+   "default": "0",
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "label": "published"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "test",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-02-09 10:32:32.627033",
+ "modified_by": "Administrator",
+ "module": "Library Management",
+ "name": "test",
+ "naming_rule": "By script",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

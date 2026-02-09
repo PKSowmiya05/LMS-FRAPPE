@@ -1,0 +1,106 @@
+{
+ "actions": [],
+ "allow_auto_repeat": 1,
+ "allow_rename": 1,
+ "autoname": "T.###",
+ "creation": "2026-02-05 11:10:17.211225",
+ "default_view": "List",
+ "doctype": "DocType",
+ "documentation": "https://docs.frappeframework.com",
+ "engine": "InnoDB",
+ "field_order": [
+  "full_name",
+  "from_date",
+  "to_date",
+  "title_field",
+  "course",
+  "start_time",
+  "end_time",
+  "event_tite",
+  "status"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fetch_from": "title_field.name1",
+   "fetch_if_empty": 1,
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Full Name"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To date"
+  },
+  {
+   "fieldname": "title_field",
+   "fieldtype": "Link",
+   "in_preview": 1,
+   "label": "Student Name",
+   "options": "Student"
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Data",
+   "in_preview": 1,
+   "label": "course"
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Datetime",
+   "label": "Start time"
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Datetime",
+   "label": "End time"
+  },
+  {
+   "fieldname": "event_tite",
+   "fieldtype": "Data",
+   "label": "event tite"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Active\nExpired"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_calendar_and_gantt": 1,
+ "links": [],
+ "modified": "2026-02-05 11:29:10.358094",
+ "modified_by": "Administrator",
+ "module": "Library Management",
+ "name": "Dummyyyy",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
