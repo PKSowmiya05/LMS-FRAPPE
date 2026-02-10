@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "creation": "2026-02-02 15:11:35.655893",
+ "creation": "2026-02-10 12:42:46.813378",
  "default_view": "List",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -22,7 +22,8 @@
   "gst",
   "discount",
   "grand_total",
-  "company_seal"
+  "company_seal",
+  "amended_from"
  ],
  "fields": [
   {
@@ -53,6 +54,10 @@
    "label": "Contact"
   },
   {
+   "fieldname": "column_break_uruu",
+   "fieldtype": "Column Break"
+  },
+  {
    "allow_in_quick_entry": 1,
    "fieldname": "order_date",
    "fieldtype": "Date",
@@ -65,18 +70,15 @@
    "label": "Order Number"
   },
   {
-   "fieldname": "amount_section",
-   "fieldtype": "Section Break",
-   "label": "Amount"
+   "fieldname": "address",
+   "fieldtype": "Data",
+   "label": "Address"
   },
   {
-   "fieldname": "grand_total",
-   "fieldtype": "Currency",
-   "label": "Grand total"
-  },
-  {
-   "fieldname": "column_break_uruu",
-   "fieldtype": "Column Break"
+   "fieldname": "payment_method",
+   "fieldtype": "Select",
+   "label": "Payment Method",
+   "options": "Cash on delivery\nUPI\nCredit card"
   },
   {
    "fieldname": "items_section",
@@ -91,15 +93,9 @@
    "reqd": 1
   },
   {
-   "fieldname": "address",
-   "fieldtype": "Data",
-   "label": "Address"
-  },
-  {
-   "fieldname": "payment_method",
-   "fieldtype": "Select",
-   "label": "Payment Method",
-   "options": "Cash on delivery\nUPI\nCredit card"
+   "fieldname": "amount_section",
+   "fieldtype": "Section Break",
+   "label": "Amount"
   },
   {
    "fieldname": "subtotal",
@@ -117,18 +113,33 @@
    "label": "Discount"
   },
   {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "label": "Grand total"
+  },
+  {
    "fieldname": "company_seal",
    "fieldtype": "Attach",
    "label": "Payment Status"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Sales order",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
   }
  ],
  "grid_page_length": 50,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-02-04 11:05:30.763271",
+ "modified": "2026-02-10 12:42:46.813378",
  "modified_by": "Administrator",
  "module": "Library Management",
- "name": "Sales order",
+ "name": "LM Sales order",
  "owner": "Administrator",
  "permissions": [
   {

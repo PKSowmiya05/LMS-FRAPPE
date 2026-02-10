@@ -10,7 +10,8 @@
   "address",
   "quantity_number",
   "qtn_date",
-  "enquiry_number"
+  "enquiry_number",
+  "table_kkns"
  ],
  "fields": [
   {
@@ -47,13 +48,18 @@
    "fieldname": "enquiry_number",
    "fieldtype": "Int",
    "label": "Enquiry Number "
+  },
+  {
+   "fieldname": "table_kkns",
+   "fieldtype": "Table",
+   "options": "Item list"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-02-02 17:59:42.952308",
+ "modified": "2026-02-09 18:26:28.299415",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "Invoice",

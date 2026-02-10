@@ -5,5 +5,5 @@
 from frappe.model.document import Document
 
 
-class Salesorder(Document):
+class SalesorderDuplicate(Document):
 	pass

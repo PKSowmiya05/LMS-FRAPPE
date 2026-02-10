@@ -5,5 +5,5 @@
 from frappe.tests.utils import FrappeTestCase
 
 
-class TestSalesorder(FrappeTestCase):
+class TestSalesorderDuplicate(FrappeTestCase):
 	pass
