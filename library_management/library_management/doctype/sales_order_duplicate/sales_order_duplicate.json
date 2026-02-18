@@ -92,6 +92,9 @@
   "item",
   "pricing_rules_section",
   "pricing_rule_detail",
+  "section_break_vyiu",
+  "stock_check_comment",
+  "original_sales_order",
   "address__contact_tab",
   "billing_address_section",
   "customer_address",
@@ -216,7 +219,7 @@
    "fieldname": "customer",
    "fieldtype": "Data",
    "in_global_search": 1,
-   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Customer",
    "print_hide": 1,
    "reqd": 1,
@@ -227,6 +230,8 @@
    "fieldname": "customer_name",
    "fieldtype": "Data",
    "in_global_search": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Customer Name",
    "read_only": 1
   },
@@ -289,6 +294,7 @@
   {
    "fieldname": "company",
    "fieldtype": "Data",
+   "in_standard_filter": 1,
    "label": "Company",
    "print_hide": 1,
    "reqd": 1
@@ -316,7 +322,7 @@
    "ignore_user_permissions": 1,
    "label": "Amended Form",
    "no_copy": 1,
-   "options": "Sales order Duplicate",
+   "options": "Sales Order Duplicate",
    "read_only": 1,
    "width": "150px"
   },
@@ -370,16 +376,14 @@
    "fieldname": "price_list",
    "fieldtype": "Data",
    "label": "Price list",
-   "print_hide": 1,
-   "reqd": 1
+   "print_hide": 1
   },
   {
    "fieldname": "pricelist_currency",
    "fieldtype": "Data",
    "label": "Price List Currency",
    "print_hide": 1,
-   "read_only": 1,
-   "reqd": 1
+   "read_only": 1
   },
   {
    "description": "Rate at which Price list currency is converted to company's base currency",
@@ -387,15 +391,13 @@
    "fieldtype": "Float",
    "label": "Pricelist Exchange Rate",
    "print_hide": 1,
-   "read_only": 1,
-   "reqd": 1
+   "read_only": 1
   },
   {
    "default": "0",
    "fieldname": "ignore_pricing_rule",
    "fieldtype": "Check",
-   "label": "Ignore Pricing Rule",
-   "permlevel": 1
+   "label": "Ignore Pricing Rule"
   },
   {
    "fieldname": "items_section",
@@ -420,7 +422,6 @@
    "fieldtype": "Column Break"
   },
   {
-   "depends_on": "eval: doc.last_scanned_warehouse",
    "fieldname": "set_source_warehouse",
    "fieldtype": "Data",
    "label": "Set Source Warehouse",
@@ -579,7 +580,6 @@
    "fieldname": "grand_total_company_currency",
    "fieldtype": "Currency",
    "label": "Grand Total (Company Currency)",
-   "mandatory_depends_on": "eval:!doc.disable_rounded_total",
    "print_hide": 1,
    "read_only": 1
   },
@@ -625,7 +625,8 @@
    "fieldname": "rounding_adjustment",
    "fieldtype": "Currency",
    "label": "Rounding Adjustment",
-   "mandatory_depends_on": "eval:!doc.disable_rounded_total"
+   "mandatory_depends_on": "eval:!doc.disable_rounded_total",
+   "reqd": 1
   },
   {
    "bold": 1,
@@ -919,25 +920,13 @@
    "width": "100px"
   },
   {
-   "fieldname": "amended_from",
-   "fieldtype": "Link",
-   "label": "Amended From",
-   "no_copy": 1,
-   "options": "Sales order Duplicate",
-   "print_hide": 1,
-   "read_only": 1,
-   "search_index": 1
-  },
-  {
    "fieldname": "delivery_status",
    "fieldtype": "Select",
-   "hidden": 1,
    "in_standard_filter": 1,
    "label": "Delivery Status ",
    "no_copy": 1,
    "options": "\nNot Delivered\nFully Delivered\nPartly Delivered\nClosed\nNot Applicable",
-   "print_hide": 1,
-   "read_only": 1
+   "print_hide": 1
   },
   {
    "fieldname": "details_tab",
@@ -980,7 +969,6 @@
   {
    "fieldname": "billing_status",
    "fieldtype": "Select",
-   "hidden": 1,
    "in_standard_filter": 1,
    "label": "Billing Status",
    "no_copy": 1,
@@ -1176,16 +1164,43 @@
    "fieldtype": "Data",
    "label": "Campaign",
    "print_hide": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Sales Order Duplicate",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_break_vyiu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval:doc.workflow_state==\"Reviewed\"\n",
+   "fieldname": "stock_check_comment",
+   "fieldtype": "Small Text",
+   "label": "Stock Check Comment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "original_sales_order",
+   "fieldtype": "Link",
+   "label": "Original Sales Order",
+   "options": "Sales Order"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-02-10 11:25:09.073793",
+ "modified": "2026-02-17 13:34:07.093188",
  "modified_by": "Administrator",
  "module": "Library Management",
- "name": "Sales order Duplicate",
+ "name": "Sales Order Duplicate",
  "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
@@ -1200,6 +1215,46 @@
    "role": "System Manager",
    "share": 1,
    "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Person",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales support",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Assistant Manager",
+   "share": 1,
    "write": 1
   }
  ],

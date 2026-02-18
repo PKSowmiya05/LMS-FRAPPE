@@ -19,6 +19,8 @@
   "reference_type",
   "reference_name",
   "test_image",
+  "section_break_iogc",
+  "item_list",
   "tab_2_tab",
   "route",
   "published",
@@ -83,13 +85,23 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "fieldname": "section_break_iogc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "item_list",
+   "fieldtype": "Table",
+   "label": "item list",
+   "options": "Item list"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-02-09 10:32:32.627033",
+ "modified": "2026-02-18 11:58:44.722921",
  "modified_by": "Administrator",
  "module": "Library Management",
  "name": "test",
